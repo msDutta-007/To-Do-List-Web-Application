@@ -5,7 +5,7 @@ const _=require("lodash");
 const ejs=require("ejs");
 const app=express();
 
-mongoose.connect("mongodb+srv://dhingralakshya290:lakshya01@cluster0.91azbdh.mongodb.net/todolistDB");
+mongoose.connect("mongodb://localhost/toDo_db");
 
 const itemsSchema={
     name:String
@@ -80,7 +80,7 @@ app.get("/:customListName",async function(req,res){
                 items:defaultItems
             });
             list.save();
-            res.redirect("/"+listName);   
+            res.redirect("/"+listName);
         }
     else
     {
